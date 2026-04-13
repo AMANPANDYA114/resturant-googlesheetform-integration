@@ -226,6 +226,23 @@ fetch(url)
 
 “Server saying: Yes bro, I got your form successfully 👍”
 
+If you want to send data back to frontend (GET API style)
+
+You use:
+
+function doGet() {
+  const sheet = SpreadsheetApp
+    .openById("SHEET_ID")
+    .getSheetByName("Sheet1");
+
+  const data = sheet.getDataRange().getValues();
+
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+
 ⚡ Why it is needed
 
 Without this:
